@@ -1,5 +1,7 @@
 # Laboratorul Embedded & HIL — codul cursului
 
+[![Firmware & teste de logică](https://github.com/gdatcu/embedded-hil-lab/actions/workflows/firmware.yml/badge.svg)](https://github.com/gdatcu/embedded-hil-lab/actions/workflows/firmware.yml)
+
 Codul sursă pentru cursul gratuit **[Laboratorul Embedded & HIL](https://qualiadept.eu/ro/sessions/embedded-hil/syllabus)** de pe QualiAdept: firmware ESP-IDF pentru ESP32-S3 N16R8, scripturi Python și suite pytest + pyserial care testează placa pe un banc HIL (hardware-in-the-loop).
 
 Fiecare folder corespunde unei sesiuni din curs. Lecția explică fiecare linie de cod, de ce e acolo și ce test o verifică.
@@ -58,7 +60,15 @@ Tot depozitul: butonul **Code → Download ZIP** sau [main.zip](https://github.c
 
 ## Ediția beta: ce înseamnă
 
-Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar logica testelor a fost verificată pe simulări (plăci și instrumente simulate, de tipul `FakePlaca` / `banc_fals`). **Firmware-ul nu a fost încă compilat și rulat integral pe hardware.** Pe măsură ce montajele sunt rulate pe banc, codul se actualizează aici. Dacă găsești o eroare de compilare sau un test care nu se potrivește cu placa ta, deschide un issue.
+Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar logica testelor a fost verificată pe simulări (plăci și instrumente simulate, de tipul `FakePlaca` / `banc_fals`).
+
+**Ce verifică automat GitHub Actions la fiecare modificare** ([`firmware.yml`](.github/workflows/firmware.yml)):
+
+- toate cele 13 proiecte de firmware se compilează pentru `esp32s3` cu ESP-IDF **v6.1.1**, în containerul oficial `espressif/idf:v6.1.1` (aceeași versiune ca în Sesiunea 25);
+- binarele rezultate (bootloader, tabela de partiții, aplicația și `flasher_args.json`) se descarcă din pagina rulării, la **Artifacts**, timp de 30 de zile;
+- toate scripturile Python trec de verificarea de sintaxă, iar testele de logică din `modul-8-banc-hil/sesiunea-40/banc_complet/logica` (fără placă) trec.
+
+**Ce nu poate verifica CI:** comportamentul pe placa reală. Firmware-ul compilează, dar nu a fost încă rulat integral pe hardware; suitele pytest care vorbesc cu placa (`teste/`) rulează doar pe banc. Pe măsură ce montajele sunt rulate, codul se actualizează aici. Dacă găsești un test care nu se potrivește cu placa ta, deschide un issue.
 
 ## Licență
 

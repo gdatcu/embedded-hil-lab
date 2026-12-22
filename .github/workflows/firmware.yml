@@ -1,0 +1,105 @@
+# Compilează automat tot firmware-ul cursului „Laboratorul Embedded & HIL”
+# cu imaginea Docker oficială Espressif, aceeași versiune ESP-IDF ca în curs (Sesiunea 25).
+name: Firmware & teste de logică
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firmware-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  firmware:
+    name: build · ${{ matrix.proiect }}
+    runs-on: ubuntu-latest
+    container: espressif/idf:v6.1.1
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        proiect:
+          - modul-4-esp32-s3/sesiunea-25/blink_gpio5
+          - modul-4-esp32-s3/sesiunea-26/buton_gpio6
+          - modul-4-esp32-s3/sesiunea-27/adc_gpio4
+          - modul-4-esp32-s3/sesiunea-28/banc_cmd
+          - modul-5-convertor-nivel/sesiunea-31/generator_ledc
+          - modul-5-convertor-nivel/sesiunea-32/bucla_convertor
+          - modul-6-mosfet/sesiunea-34/pwm_sarcina
+          - modul-6-mosfet/sesiunea-35/sarcina_hil
+          - modul-7-analizor-logic/sesiunea-38/oracol_hil
+          - modul-8-banc-hil/sesiunea-39/hil_banc/dut
+          - modul-8-banc-hil/sesiunea-39/hil_banc/stimuli
+          - modul-8-banc-hil/sesiunea-40/banc_complet/dut
+          - modul-8-banc-hil/sesiunea-40/banc_complet/stimuli
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compilare pentru ESP32-S3
+        shell: bash
+        run: |
+          set -eo pipefail
+          git config --global --add safe.directory '*'
+          . "$IDF_PATH/export.sh" > /dev/null
+          cd "${{ matrix.proiect }}"
+          idf.py --version
+          idf.py set-target esp32s3
+          idf.py build 2>&1 | tee build.log
+          idf.py size | tee size.txt
+
+      - name: Rezumat
+        if: always()
+        shell: bash
+        run: |
+          cd "${{ matrix.proiect }}"
+          {
+            echo "### ${{ matrix.proiect }}"
+            if [ -f build/flasher_args.json ]; then
+              echo "✅ compilat cu ESP-IDF v6.1.1 pentru esp32s3"
+              echo '```'; cat size.txt 2>/dev/null | tail -n 12; echo '```'
+            else
+              echo "❌ compilarea a eșuat; primele erori:"
+              echo '```'; grep -E 'error|Error' build.log 2>/dev/null | head -n 25; echo '```'
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Nume pentru artefact
+        if: success()
+        id: nume
+        shell: bash
+        run: echo "nume=$(echo '${{ matrix.proiect }}' | tr '/' '_')" >> "$GITHUB_OUTPUT"
+
+      - name: Binarele (bootloader, tabela de partiții, aplicația)
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: firmware_${{ steps.nume.outputs.nume }}
+          retention-days: 30
+          path: |
+            ${{ matrix.proiect }}/build/*.bin
+            ${{ matrix.proiect }}/build/bootloader/bootloader.bin
+            ${{ matrix.proiect }}/build/partition_table/partition-table.bin
+            ${{ matrix.proiect }}/build/flasher_args.json
+
+  python:
+    name: Python · sintaxă + teste de logică (fără placă)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependențe
+        run: pip install pytest pyserial
+      - name: Sintaxa tuturor scripturilor
+        run: python -m compileall -q .
+      - name: Teste de logică (Sesiunea 40, banc_complet/logica)
+        working-directory: modul-8-banc-hil/sesiunea-40/banc_complet
+        run: python -m pytest logica -v
