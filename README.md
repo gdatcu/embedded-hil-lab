@@ -52,6 +52,10 @@ pytest -v
 
 Portul serial și setările bancului sunt în fișierele `banc*.json`; fiecare sesiune spune ce trebuie completat.
 
+## Arhive ZIP
+
+Tot depozitul: butonul **Code → Download ZIP** sau [main.zip](https://github.com/gdatcu/embedded-hil-lab/archive/refs/heads/main.zip). Arhive pe sesiune, cu doar proiectele acelei sesiuni, sunt în folderul [`arhive/`](arhive).
+
 ## Ediția beta: ce înseamnă
 
 Cursul e scris și verificat pe documentație (fișe tehnice, manuale), iar logica testelor a fost verificată pe simulări (plăci și instrumente simulate, de tipul `FakePlaca` / `banc_fals`). **Firmware-ul nu a fost încă compilat și rulat integral pe hardware.** Pe măsură ce montajele sunt rulate pe banc, codul se actualizează aici. Dacă găsești o eroare de compilare sau un test care nu se potrivește cu placa ta, deschide un issue.
