@@ -1,0 +1,48 @@
+{
+  "descriere": "Bancul din 8.1: placa testata (DUT), placa de stimuli si analizorul",
+  "dut": {
+    "ver": "dut-",
+    "port_preferat": "COM5"
+  },
+  "stim": {
+    "ver": "stimuli-",
+    "port_preferat": "COM6"
+  },
+  "porturi_candidate": [],
+  "analizor": {
+    "SIG": "D0",
+    "DRENA": "D1",
+    "EN": "D2",
+    "LED": "D3",
+    "BTN": "D4",
+    "GND": "D6",
+    "3V3": "D7"
+  },
+  "fire": [
+    [
+      "stim.GPIO17",
+      "1 kOhm",
+      "dut.GPIO6 (nodul butonului)"
+    ],
+    [
+      "stim.GPIO18",
+      "1 kOhm",
+      "dut.EN"
+    ],
+    [
+      "stim.GND",
+      "fir scurt",
+      "dut.GND"
+    ],
+    [
+      "analizor.GND",
+      "fir scurt",
+      "dut.GND"
+    ]
+  ],
+  "debounce": {
+    "prag": 3,
+    "tick_ms": 10
+  },
+  "pornire_s": 1.5
+}

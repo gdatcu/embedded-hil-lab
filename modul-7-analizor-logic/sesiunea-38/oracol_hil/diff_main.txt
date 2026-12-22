@@ -1,0 +1,20 @@
+// oracol_hil/main/main.c = sarcina_hil/main/main.c (6.3) + LED-ul pe GPIO5. Doar diferentele:
+#define VERSIUNE    "oracol-1.0"
+#include "driver/gpio.h"
+#define LED_GPIO    5           // LED-ul din ramura A (3.5), cu 270 Ohm
+static int s_are_cali, s_led;
+
+// in executa(), inainte de "PWM?":
+    else if (strcmp(linie, "LED?") == 0) { snprintf(r, sizeof r, "LED,%d", s_led); raspunde(r); }
+    else if (strcmp(linie, "LED 0") == 0 || strcmp(linie, "LED 1") == 0) {
+        s_led = linie[4] - '0';
+        gpio_set_level(LED_GPIO, s_led);              // linia pe care o verifica analizorul (7.3)
+        snprintf(r, sizeof r, "OK,LED,%d", s_led); raspunde(r);
+    }
+
+// in initializeaza(), dupa ledc_channel_config:
+    gpio_config_t led = { .pin_bit_mask = 1ULL << LED_GPIO, .mode = GPIO_MODE_OUTPUT };
+    ESP_ERROR_CHECK(gpio_config(&led));
+    gpio_set_level(LED_GPIO, 0);
+
+// main/CMakeLists.txt: REQUIRES esp_driver_ledc esp_driver_gpio esp_driver_uart esp_adc

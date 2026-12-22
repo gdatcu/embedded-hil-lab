@@ -1,0 +1,32 @@
+# 0. o singura data: hil_dut (dut\) pe placa A, hil_stimuli (stimuli\) pe placa B, ambele versiunea 1.1;
+#    apoi trimiti ID? fiecarei placi (monitor serial) si treci MAC-urile in teste\montaj.json, la "placi"
+
+# 1. logica (fara hardware): orchestrarea, raportul, identificarea porturilor
+cd banc_complet
+python -m pytest -v logica
+
+# 2. bancul simulat: o rulare normala, una cu placile inversate, una cu un defect
+cd teste
+python -m pytest --simulat -v
+$env:SIM_DUT="S3-B"; python -m pytest --simulat -v; Remove-Item Env:SIM_DUT
+$env:DEFECT="ton_lent"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+
+# 3. bancul real, profilul „complet” (sondele ca in montaj.json), apoi profilul „latenta” (mutezi sondele)
+python -m pytest -v --junitxml=raport_complet.xml
+$env:PROFIL="latenta"; python -m pytest -v --junitxml=raport_latenta.xml; Remove-Item Env:PROFIL
+
+# 4. doar un subsistem
+python -m pytest -v -m buton
+python -m pytest -v -m "iesiri and not timp"
+
+# 5. raportul de banc, din toate rularile adunate in rezultate\
+cd ..
+python raport_banc.py rezultate
+
+# 6. (8.3) sesiunea completa: planul, apoi pe bancul simulat, apoi pe cel real
+python sesiune.py --plan
+python sesiune.py --simulat
+python sesiune.py
+
+# 7. (8.3) Lab Note-ul, separat (pip install python-docx pentru --docx)
+python lab_note.py rezultate --fw-dut dut-1.1 --fw-stim stimuli-1.1 --placa S3-A --docx

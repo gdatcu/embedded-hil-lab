@@ -1,0 +1,10 @@
+{
+  "port": "COM5",
+  "placa": "S3-A",
+  "R1_ohm": 56000,
+  "R2_ohm": 47000,
+  "TP4_V": 2.298,
+  "TP2_V": 5.050,
+  "u_adc_pin_V": 0.050,
+  "latenta_p95_ms": 50
+}

@@ -1,0 +1,11 @@
+# 1. autotestul scriptului (scrie si analizeaza captura_sintetica.csv)
+cd analiza_captura
+python analiza_captura.py
+
+# 2. o captura reala exportata din PulseView (File > Export > CSV)
+python analiza_captura.py captura_1khz_25.csv --rata 24000000
+
+# 3. PREVIZUALIZARE pentru 7.2 (optiunile se verifica cu: sigrok-cli --help)
+sigrok-cli --scan
+sigrok-cli -d fx2lafw --config samplerate=24m --samples 2400000 --channels D0,D1 -o captura.sr
+sigrok-cli -i captura.sr -O csv -o captura.csv

@@ -1,0 +1,13 @@
+{
+  "port": "COM5",
+  "placa": "S3-A",
+  "modul": "AOD4184A (de confirmat, 6.1)",
+  "R_sarcina_ohm": 220.0,
+  "R_shunt_ohm": 10.0,
+  "R1_ohm": 56000,
+  "R2_ohm": 47000,
+  "V_plus_nominal_V": 4.95,
+  "toleranta_I": 0.08,
+  "toleranta_D": 0.05,
+  "asteptare_s": 0.05
+}

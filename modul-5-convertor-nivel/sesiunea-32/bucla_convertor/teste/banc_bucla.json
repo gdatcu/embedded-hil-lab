@@ -1,0 +1,18 @@
+{
+  "port": "COM5",
+  "placa": "S3-A",
+  "convertor": "modulul #1",
+  "rp_extra_hv_ohm": null,
+  "frecvente_hz": [
+    5000,
+    100000,
+    500000,
+    1000000,
+    2000000,
+    3000000,
+    4000000
+  ],
+  "f_garantat_hz": 1000000,
+  "toleranta_fronturi": 0.005,
+  "toleranta_frecventa": 0.01
+}

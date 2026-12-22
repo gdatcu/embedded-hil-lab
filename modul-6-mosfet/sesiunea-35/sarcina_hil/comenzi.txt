@@ -1,0 +1,16 @@
+# 1. predictiile si bugetul (fara placa)
+cd sarcina_hil\teste
+python diagnostic.py
+
+# 2. testele pe placa simulata, apoi cu un defect injectat
+python -m pytest --simulat -v
+$env:DEFECT="partial"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+
+# 3. pe placa reala (portul din banc.json), cu raport JUnit
+python -m pytest -v --junitxml=raport_6_3.xml
+
+# 4. testul cu al doilea instrument (cere un om la banc)
+python -m pytest -v --manual -s -k manual
+
+# 5. montajul martor: sarcina scoasa intentionat
+$env:MONTAJ="fara_sarcina"; python -m pytest -v; Remove-Item Env:MONTAJ

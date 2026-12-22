@@ -1,0 +1,106 @@
+{
+  "titlu": "Bancul HIL QualiAdept: placa ESP32-S3 cu buton, LED și sarcină comandată",
+  "instrumente": [
+    {
+      "id": "INS-1",
+      "text": "Martorii analizorului (GND = 0, 3V3 = 1) sunt constanți",
+      "teste": [
+        "test_martorii"
+      ]
+    },
+    {
+      "id": "INS-2",
+      "text": "Stimulul produce duratele cerute (± 0,5 ms) și săriturile cerute",
+      "teste": [
+        "test_precizia_stimulului",
+        "test_stimulul_produce_sarituri"
+      ]
+    }
+  ],
+  "cerinte": [
+    {
+      "id": "CER-01",
+      "text": "O apăsare se numără o singură dată, cu sau fără sărituri; două apăsări separate se numără de două ori",
+      "oracol": "stimul extern + raportul DUT-ului",
+      "teste": [
+        "test_apasare_curata",
+        "test_apasare_cu_sarituri",
+        "test_doua_apasari"
+      ]
+    },
+    {
+      "id": "CER-02",
+      "text": "Impulsurile mai scurte de (PRAG − 1) · T = 20 ms nu se numără",
+      "oracol": "stimul extern + raportul DUT-ului",
+      "teste": [
+        "test_glitch_respins"
+      ]
+    },
+    {
+      "id": "CER-03",
+      "text": "Apăsările de cel puțin PRAG · T = 30 ms se numără; între 20 și 30 ms, proporția e compatibilă cu PRAG = 3",
+      "oracol": "stimul extern + raportul DUT-ului (statistic)",
+      "teste": [
+        "test_apasare_scurta_dar_sigura",
+        "test_zona_nedeterminata"
+      ]
+    },
+    {
+      "id": "CER-04",
+      "text": "Apăsarea se numără cât butonul e încă ținut, nu la eliberare",
+      "oracol": "stimul extern + raportul DUT-ului",
+      "teste": [
+        "test_numara_la_apasare_nu_la_eliberare"
+      ]
+    },
+    {
+      "id": "CER-05",
+      "text": "După reset: contorul pornește de la 0, iar comanda sarcinii nu are impulsuri",
+      "oracol": "stimul extern + analizor",
+      "teste": [
+        "test_reset_din_stimul"
+      ]
+    },
+    {
+      "id": "CER-06",
+      "text": "LED-ul de pe GPIO5 urmează comanda",
+      "oracol": "analizor (fir)",
+      "teste": [
+        "test_led_pe_fir"
+      ]
+    },
+    {
+      "id": "CER-07",
+      "text": "PWM: f ± 1 %, D ± 2 % pe SIG, iar drena urmează comanda (± 3 %)",
+      "oracol": "analizor (fir)",
+      "teste": [
+        "test_pwm_pe_fir"
+      ]
+    },
+    {
+      "id": "CER-08",
+      "text": "Comutarea sarcinii: t_on ≤ 5 µs",
+      "oracol": "analizor (fir)",
+      "teste": [
+        "test_comutare"
+      ]
+    },
+    {
+      "id": "CER-09",
+      "text": "Curentul măsurat de placă e corect (± 8 %) și e confirmat pe fir",
+      "oracol": "ADC intern + analizor",
+      "teste": [
+        "test_meas_adc",
+        "test_masurarea_e_reala"
+      ]
+    },
+    {
+      "id": "CER-10",
+      "text": "Latența: răspuns ≤ 200 µs; comanda aplicată în cel mult o perioadă PWM + 150 µs",
+      "oracol": "analizor (fir)",
+      "teste": [
+        "test_latenta_comenzii"
+      ]
+    }
+  ]
+}

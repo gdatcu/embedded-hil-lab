@@ -1,0 +1,10 @@
+// dut/main/main.c si stimuli/main/main.c = versiunile din 8.1, cu trei schimbari:
+//   1. VERSIUNE: "dut-1.1" / "stimuli-1.1"
+//   2. #include "esp_mac.h"
+//   3. comanda ID?, in executa(), inainte de BTN? (DUT) / NOD? (stimuli):
+    else if (strcmp(linie, "ID?") == 0) {             // identitatea placii: adresa MAC din eFuse (8.2)
+        uint8_t mac[6];
+        esp_read_mac(mac, ESP_MAC_WIFI_STA);
+        snprintf(r, sizeof r, "ID,%02x:%02x:%02x:%02x:%02x:%02x", mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+        raspunde(r);
+    }

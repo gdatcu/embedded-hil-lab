@@ -1,0 +1,12 @@
+# teste/conftest.py: configuratia rularii spune daca bancul a fost real sau simulat
+def configureaza(dut, stim, mod):
+    SCRIITOR.config.update({
+        "mod": mod,                                  # "real" sau "simulat": intra si in amprenta (8.3)
+        ...                                          # restul campurilor, ca in 8.2
+
+# in fixture-ul bancul:
+    configureaza(dut, stim, "simulat" if request.config.getoption("--simulat") else "real")
+
+# teste/orchestrare.py: modul intra in amprenta, deci rularile simulate nu se amesteca in linia de baza reala
+def amprenta(config):
+    return _hash({k: config.get(k) for k in ("mod", "fw_dut", "fw_stim", "profil", "montaj", "analizor")})

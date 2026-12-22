@@ -1,0 +1,15 @@
+# 0. o singura data: compilezi si incarci DOUA firmware-uri, pe doua placi diferite
+#    hil_banc\dut      -> placa A (cea testata, montajul din 3.5 + modulul din 6.3)
+#    hil_banc\stimuli  -> placa B (stimulii)
+
+# 1. testele pe bancul simulat (fara hardware)
+cd hil_banc\teste
+python -m pytest --simulat -v
+
+# 2. un defect injectat (al DUT-ului, al stimulului sau al montajului)
+$env:DEFECT="prag_mic"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+$env:DEFECT="stim_tick"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+$env:DEFECT="fir_stimul_lipsa"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+
+# 3. bancul real: ambele placi pe USB, analizorul conectat; porturile se gasesc singure
+python -m pytest -v --junitxml=raport_8_1.xml

@@ -1,0 +1,99 @@
+{
+  "descriere": "Bancul din 8.2: DUT (placa A sau B), STIM (cealalta placa), analizorul; un singur program",
+  "roluri": {
+    "dut": "dut-",
+    "stim": "stimuli-"
+  },
+  "placi": {
+    "S3-A": "aa:aa:aa:00:00:0a",
+    "S3-B": "bb:bb:bb:00:00:0b"
+  },
+  "porturi_candidate": [],
+  "analizor_descriere": "fx2lafw, 8 canale, VIL 0,8 V / VIH 1,4 V (7.1)",
+  "profil_implicit": "complet",
+  "profiluri": {
+    "complet": {
+      "SIG": "D0",
+      "DRENA": "D1",
+      "EN": "D2",
+      "LED": "D3",
+      "BTN": "D4",
+      "GND": "D6",
+      "3V3": "D7"
+    },
+    "latenta": {
+      "SIG": "D0",
+      "DRENA": "D1",
+      "TX": "D2",
+      "RX": "D3",
+      "EN": "D4",
+      "GND": "D6",
+      "3V3": "D7"
+    }
+  },
+  "echipamente": [
+    "shunt"
+  ],
+  "fire": [
+    [
+      "stim.GPIO17",
+      "1 kOhm",
+      "dut.GPIO6 (nodul butonului)"
+    ],
+    [
+      "stim.GPIO18",
+      "1 kOhm",
+      "dut.EN"
+    ],
+    [
+      "dut.GPIO18",
+      "fir",
+      "modul.SIG"
+    ],
+    [
+      "modul.GND",
+      "shunt 10 Ohm",
+      "dut.GND"
+    ],
+    [
+      "shunt (nodul S)",
+      "10 kOhm + 100 nF",
+      "dut.GPIO1"
+    ],
+    [
+      "modul.V-",
+      "56k / 47k + 100 nF",
+      "dut.GPIO4"
+    ],
+    [
+      "modul.V-",
+      "10k / 10k",
+      "analizor DRENA"
+    ],
+    [
+      "stim.GND, analizor.GND",
+      "fire scurte",
+      "dut.GND"
+    ]
+  ],
+  "debounce": {
+    "prag": 3,
+    "tick_ms": 10
+  },
+  "sarcina": {
+    "R_sarcina_ohm": 220.0,
+    "R_shunt_ohm": 10.0,
+    "R1_ohm": 56000,
+    "R2_ohm": 47000,
+    "V_plus_nominal_V": 4.95,
+    "toleranta_I": 0.08,
+    "u_I_rel": 0.037
+  },
+  "limite": {
+    "stim_toleranta_ms": 0.5,
+    "t_on_max_us": 5.0,
+    "t_raspuns_max_s": 0.0002,
+    "t_proc_max_s": 0.00015
+  },
+  "pornire_s": 1.5
+}

@@ -1,0 +1,344 @@
+{
+ "inceput": "2026-12-22T09:30:00",
+ "config": {
+  "mod": "simulat",
+  "fw_dut": "dut-1.1",
+  "fw_stim": "stimuli-1.1",
+  "placa_dut": "S3-A",
+  "placa_stim": "S3-B",
+  "port_dut": "COM6",
+  "port_stim": "COM5",
+  "profil": "complet",
+  "montaj": "f393606f4f",
+  "analizor": "fx2lafw, 8 canale, VIL 0,8 V / VIH 1,4 V (7.1)",
+  "fire_neverificate": [],
+  "amprenta": "55f92c56a1"
+ },
+ "teste": [
+  {
+   "id": "test_10_instrumente.py::test_martorii",
+   "rezultat": "passed",
+   "durata_s": 0.0016,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_10_instrumente.py::test_precizia_stimulului[5]",
+   "rezultat": "passed",
+   "durata_s": 0.0271,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "durata_ms",
+     "valoare": 5.018,
+     "u": 0.016703293088489862,
+     "unitate": "ms",
+     "subiect": "stim"
+    }
+   ]
+  },
+  {
+   "id": "test_10_instrumente.py::test_precizia_stimulului[25]",
+   "rezultat": "passed",
+   "durata_s": 0.038,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "durata_ms",
+     "valoare": 24.997999999999998,
+     "u": 0.004636809247748193,
+     "unitate": "ms",
+     "subiect": "stim"
+    }
+   ]
+  },
+  {
+   "id": "test_10_instrumente.py::test_precizia_stimulului[100]",
+   "rezultat": "passed",
+   "durata_s": 0.076,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "durata_ms",
+     "valoare": 100.008,
+     "u": 0.00406201920231761,
+     "unitate": "ms",
+     "subiect": "stim"
+    }
+   ]
+  },
+  {
+   "id": "test_10_instrumente.py::test_stimulul_produce_sarituri",
+   "rezultat": "passed",
+   "durata_s": 0.0158,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_apasare_curata[100]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_apasare_curata[300]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_apasare_cu_sarituri[3]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_apasare_cu_sarituri[6]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_glitch_respins[5]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_glitch_respins[15]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_apasare_scurta_dar_sigura",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_zona_nedeterminata",
+   "rezultat": "passed",
+   "durata_s": 0.0003,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "proportie",
+     "valoare": 0.4,
+     "u": 0.07905694150420949,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_20_buton.py::test_doua_apasari[100-2]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_doua_apasari[10-1]",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_numara_la_apasare_nu_la_eliberare",
+   "rezultat": "passed",
+   "durata_s": 0.0,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_20_buton.py::test_reset_din_stimul",
+   "rezultat": "passed",
+   "durata_s": 0.0384,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_led_pe_fir[1]",
+   "rezultat": "passed",
+   "durata_s": 0.009,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_led_pe_fir[0]",
+   "rezultat": "passed",
+   "durata_s": 0.0089,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[0-1000-1000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0193,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[0-20000-4000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.004,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[25-1000-1000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0411,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "D_sig",
+     "valoare": 0.25001315858729406,
+     "u": 0.0004082482904638631,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[25-20000-4000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0082,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "D_sig",
+     "valoare": 0.25,
+     "u": 0.0020412414523193153,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[75-1000-1000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0492,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "D_sig",
+     "valoare": 0.7500394757618822,
+     "u": 0.0004082482904638631,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[75-20000-4000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0102,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "D_sig",
+     "valoare": 0.75,
+     "u": 0.0020412414523193153,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[100-1000-1000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0283,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_pwm_pe_fir[100-20000-4000000.0]",
+   "rezultat": "passed",
+   "durata_s": 0.0059,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_comutare",
+   "rezultat": "passed",
+   "durata_s": 0.4822,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "t_on_us",
+     "valoare": 1.5041666666666667,
+     "u": 0.00537914353639919,
+     "unitate": "µs",
+     "subiect": "dut"
+    },
+    {
+     "nume": "t_off_us",
+     "valoare": 0.3,
+     "u": 0.005555555555555561,
+     "unitate": "µs",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_meas_adc[0]",
+   "rezultat": "passed",
+   "durata_s": 0.1003,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_meas_adc[50]",
+   "rezultat": "passed",
+   "durata_s": 0.1002,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_30_iesiri.py::test_meas_adc[100]",
+   "rezultat": "passed",
+   "durata_s": 0.1003,
+   "motiv": "",
+   "masuratori": [
+    {
+     "nume": "I_rel",
+     "valoare": 0.9948247574319967,
+     "u": 0.037,
+     "unitate": "",
+     "subiect": "dut"
+    }
+   ]
+  },
+  {
+   "id": "test_30_iesiri.py::test_masurarea_e_reala",
+   "rezultat": "passed",
+   "durata_s": 0.0368,
+   "motiv": "",
+   "masuratori": []
+  },
+  {
+   "id": "test_40_timp.py::test_latenta_comenzii[1000]",
+   "rezultat": "skipped",
+   "durata_s": 0.0,
+   "motiv": "profilul 'complet' nu are ['TX', 'RX']",
+   "masuratori": []
+  },
+  {
+   "id": "test_40_timp.py::test_latenta_comenzii[20000]",
+   "rezultat": "skipped",
+   "durata_s": 0.0,
+   "motiv": "profilul 'complet' nu are ['TX', 'RX']",
+   "masuratori": []
+  }
+ ]
+}

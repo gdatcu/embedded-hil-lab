@@ -1,0 +1,36 @@
+// hil_dut/main/main.c = oracol_hil (7.3) + butonul de pe GPIO6. Doar diferentele:
+#define VERSIUNE    "dut-1.0"
+#define BTN_GPIO    6           // butonul din ramura B (3.5): pull-up extern 10 kOhm, buton la GND
+#define PRAG        3           // debouncing: 3 citiri identice la 10 ms (4.3)
+
+static volatile int s_btn_stabil = 1;          // 1 = eliberat (pull-up), 0 = apasat
+static volatile uint32_t s_apasari;
+
+static void task_buton(void *arg)              // debouncing din 4.3, intr-un task separat
+{
+    TickType_t ultim = xTaskGetTickCount();
+    int contor = 0;
+    while (1) {
+        int brut = gpio_get_level(BTN_GPIO);
+        if (brut != s_btn_stabil) {
+            if (++contor >= PRAG) {
+                s_btn_stabil = brut;
+                contor = 0;
+                if (!brut) s_apasari++;        // numaram la APASARE, nu la eliberare
+            }
+        } else contor = 0;
+        vTaskDelayUntil(&ultim, pdMS_TO_TICKS(10));   // perioada fixa: 10 ms (un tick, 4.2)
+    }
+}
+
+// in executa(), inainte de "LED?":
+    else if (strcmp(linie, "BTN?") == 0) {
+        snprintf(r, sizeof r, "BTN,%d,%lu", s_btn_stabil, (unsigned long)s_apasari); raspunde(r);
+    }
+    else if (strcmp(linie, "BTN 0") == 0) { s_apasari = 0; raspunde("OK,BTN,0"); }
+
+// in initializeaza(), dupa configurarea LED-ului:
+    gpio_config_t btn = { .pin_bit_mask = 1ULL << BTN_GPIO, .mode = GPIO_MODE_INPUT,
+                          .pull_up_en = GPIO_PULLUP_DISABLE, .pull_down_en = GPIO_PULLDOWN_DISABLE };
+    ESP_ERROR_CHECK(gpio_config(&btn));        // pull-up-ul e extern (10 kOhm, 3.5)
+    xTaskCreate(task_buton, "buton", 2048, NULL, 5, NULL);

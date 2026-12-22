@@ -1,0 +1,12 @@
+# 1. testele pe placa si analizorul simulate (fara hardware)
+cd oracol_hil\teste
+python -m pytest --simulat -v
+
+# 2. un defect injectat in firmware sau in montaj (vezi DEFECT in conftest.py)
+$env:DEFECT="led_fara_gpio"; python -m pytest --simulat -v; Remove-Item Env:DEFECT
+
+# 3. un defect al lantului de masura: testele pe fir se opresc cu EroareCaptura (pytest le arata FAILED)
+$env:DEFECT_LANT="masa_analizor"; python -m pytest --simulat -v; Remove-Item Env:DEFECT_LANT
+
+# 4. placa reala (oracol_hil incarcat) + analizorul, cu raport JUnit si capturile ca dovezi
+python -m pytest -v --junitxml=raport_7_3.xml

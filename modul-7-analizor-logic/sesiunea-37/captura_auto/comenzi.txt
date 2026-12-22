@@ -1,0 +1,19 @@
+# 0. o singura data: sigrok-cli e in pachetul sigrok de pe sigrok.org; verifici
+sigrok-cli --version
+sigrok-cli --scan
+
+# 1. testele analizei (fara hardware), apoi masurarea pe bancul simulat
+cd captura_auto
+python -m pytest -v test_timpi.py
+python masoara.py simulat
+
+# 2. placa cu sarcina_hil (6.3); analizorul pe D0 SIG, D1 drena/2, D2 TX, D3 RX
+python masoara.py latenta COM5
+python masoara.py timpi                 # dupa: echo "PWM 1000 25" pe serial, sau din Python
+
+# 3. decodorul sigrok pe aceeasi captura (al doilea decodor, independent de timpi.py)
+sigrok-cli -i capturi\latenta_1000.sr -P uart:rx=D3:baudrate=115200 -A uart=rx-data
+sigrok-cli -i capturi\latenta_1000.sr -P uart:rx=D2:baudrate=115200 -A uart=rx-data
+
+# 4. optional: releul (contactul NO pe D4, cu 10 kOhm spre GND, COM la 3V3)
+python masoara.py releu COM5

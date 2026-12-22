@@ -1,0 +1,15 @@
+{
+  "port": "COM5",
+  "placa": "S3-A",
+  "modul": "AOD4184A (de confirmat, 6.1)",
+  "analizor": "fx2lafw, VIL 0,8 V / VIH 1,4 V (de verificat, 7.1)",
+  "R_sarcina_ohm": 220.0,
+  "R_shunt_ohm": 10.0,
+  "R1_ohm": 56000,
+  "R2_ohm": 47000,
+  "V_plus_nominal_V": 4.95,
+  "toleranta_I": 0.08,
+  "pornire_s": 1.5,
+  "t_raspuns_max_s": 0.0002,
+  "t_proc_max_s": 0.00015
+}
